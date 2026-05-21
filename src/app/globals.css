@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --color-primary: #5b3a2e;
+  --color-espresso: #2b1a14;
+  --color-cream: #f7f1e8;
+  --color-beige: #d8c3a5;
+  --color-gold: #b99b6b;
+  --color-ink: #1f1713;
+  --shadow-luxury: 0 28px 80px rgba(43, 26, 20, 0.12);
+}
+
+:root {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top, rgba(185, 155, 107, 0.14), transparent 30%),
+    linear-gradient(180deg, #fcf7f0 0%, #f7f1e8 42%, #fffaf3 100%);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+}
+
+::selection {
+  background: rgba(91, 58, 46, 0.16);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.section-shell {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+}
+
+.section-padding {
+  @apply py-18 sm:py-22 lg:py-28;
+}
+
+.eyebrow {
+  @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.38em] text-[color:var(--color-primary)];
+}
+
+.eyebrow::before {
+  content: "";
+  width: 2.75rem;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(91, 58, 46, 0.12), rgba(91, 58, 46, 0.7));
+}
+
+.luxury-card {
+  @apply rounded-[2rem] border border-[rgba(91,58,46,0.12)] bg-white/78 backdrop-blur-sm;
+  box-shadow: var(--shadow-luxury);
+}
+
+.outline-card {
+  @apply rounded-[2rem] border border-[rgba(91,58,46,0.14)] bg-[#fffaf5];
+}
+
+.gold-ring {
+  position: relative;
+}
+
+.gold-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(185, 155, 107, 0.72), rgba(91, 58, 46, 0.18));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.fade-up {
+  animation: fadeUp 0.8s ease-out both;
+}
+
+.fade-delay-1 {
+  animation-delay: 0.12s;
+}
+
+.fade-delay-2 {
+  animation-delay: 0.24s;
+}
+
+.fade-delay-3 {
+  animation-delay: 0.36s;
+}
+
+.glow-hover {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.glow-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 26px 70px rgba(43, 26, 20, 0.14);
+  border-color: rgba(185, 155, 107, 0.42);
+}
+
+.instagram-columns {
+  column-gap: 1rem;
+  columns: 1;
+}
+
+@media (min-width: 640px) {
+  .instagram-columns {
+    columns: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .instagram-columns {
+    columns: 3;
+  }
+}
+
+.instagram-item {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  .fade-up {
+    animation: none;
+  }
+
+  .glow-hover {
+    transition: none;
+  }
+}
